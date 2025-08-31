@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: retail-pg
+    environment:
+      POSTGRES_DB: retail
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: retail
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U retail -d retail"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
